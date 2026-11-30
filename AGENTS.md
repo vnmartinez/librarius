@@ -11,6 +11,7 @@ O Librarius ajuda professores universitários a planejar o semestre, preparar au
 - `gerador-aulas` — roteiro, código, lista de exercícios e slides de uma aula, com aprovação.
 - `gerador-avaliacoes` — provas com gabarito e versões diferentes, só com conteúdo já dado.
 - `validador-academico` — confere carga horária, feriados, nomes e materiais desatualizados.
+- `assinar-documentos-pdf` — preenche modelos `.docx`, exporta para `.pdf` e aplica assinatura digital PAdES com `.p12`/`.pfx`.
 
 ## Como conversar
 

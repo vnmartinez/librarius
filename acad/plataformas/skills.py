@@ -14,6 +14,7 @@ SKILLS = (
     "gerador-aulas",
     "gerador-avaliacoes",
     "validador-academico",
+    "assinar-documentos-pdf",
 )
 
 CHAVES_PERMITIDAS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
