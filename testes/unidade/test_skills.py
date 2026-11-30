@@ -7,7 +7,7 @@ import acad.comandos  # noqa: F401  (registra os comandos)
 
 RAIZ = Path(__file__).resolve().parents[2]
 
-def test_existem_as_sete_skills():
+def test_existem_as_oito_skills():
     assert sorted(p.name for p in (RAIZ / "skills").iterdir() if p.is_dir()) == sorted(skills.SKILLS)
 
 @pytest.mark.parametrize("nome", skills.SKILLS)

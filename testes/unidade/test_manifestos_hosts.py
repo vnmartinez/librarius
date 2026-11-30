@@ -91,7 +91,7 @@ def test_antigravity_validate_oficial():
     r = subprocess.run(["agy", "plugin", "validate", str(RAIZ), "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     assert r.returncode == 0, (r.stdout or "") + (r.stderr or "")
     dados = json.loads(r.stdout)
-    assert dados["components"]["skills"] == 7
+    assert dados["components"]["skills"] == 8
     assert not [f for f in dados["findings"] if f["severity"] == "error"]
 
 
