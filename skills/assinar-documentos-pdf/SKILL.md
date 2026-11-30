@@ -1,7 +1,7 @@
 ---
 name: assinar-documentos-pdf
 description: "Use when filling .docx templates with placeholders, exporting them to .pdf, and applying visible PAdES digital signatures with a .p12/.pfx certificate on Windows using the local assinador_pdf_python engine."
-compatibility: "Requer Windows, Microsoft Word (ou conversor para PDF), Python 3.11+ e o motor local assinador_pdf_python (pyHanko + PyMuPDF)."
+compatibility: "Requer Python 3.11+ com PyMuPDF e pyHanko (pip install pymupdf pyhanko pyhanko-certvalidator) e Microsoft Word ou LibreOffice para exportar .docx para .pdf."
 metadata:
   autor: "Vinicius Martinez"
   projeto: "librarius"
@@ -28,8 +28,8 @@ metadata:
    - Exporte para `.pdf` via Word COM (`wdFormatPDF = 17`), fechando o documento e o processo `Word.Application` ao final.
 
 2. **Posicionar e assinar em lote (`scripts/assinar_lote.py`):**
-   - Use o script empacotado junto a esta skill (`scripts/assinar_lote.py`, na pasta da skill) com o Python da `.venv` de `C:\fontes\assinador_pdf_python\standalone\.venv\Scripts\python.exe` (que utiliza `sign_marks` e `verify` de `assinador_pdf.py`).
-   - Abra um terminal interativo via `wt.exe -w new cmd /k ...` para o usuário digitar a senha do `.p12`/`.pfx` via `getpass`.
+   - Execute o script autossuficiente `scripts/assinar_lote.py` (contido na pasta desta skill; não depende de outro repositório local) usando um Python com `pymupdf`, `pyhanko` e `pyhanko-certvalidator` instalados.
+   - Abra um terminal interativo (no Windows, `wt.exe -w new cmd /k ...`) para o usuário digitar a senha do `.p12`/`.pfx` via `getpass`.
    - Sempre inclua na resposta também o comando de 1 linha para PowerShell como fallback caso a janela não apareça por isolamento de sessão.
    - O script localiza a última ocorrência do nome do assinante em cada PDF (`page` 1-based, coordenadas PyMuPDF), posiciona o carimbo acima da linha de assinatura e grava `<nome>_assinado.pdf` em `<pasta>\Assinados\`.
 
